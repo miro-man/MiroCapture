@@ -1,0 +1,30 @@
+name: Build MiroCapture APK
+on: [push] # سيبدأ البناء فور رفع الكود
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11' # نسخة مستقرة للبناء
+      
+      - name: Install Flet and Dependencies
+        run: |
+          pip install flet
+          
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Build APK
+        run: |
+          flet build apk
+          
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiroCapture-APK
+          path: build/apk/*.apk
